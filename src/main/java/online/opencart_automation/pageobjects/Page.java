@@ -1,5 +1,6 @@
 package online.opencart_automation.pageobjects;
 
+import online.opencart_automation.utils.BrowserUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -25,7 +26,12 @@ public abstract class Page {
     @FindBy(css = "a[href='/logout']")
     protected WebElement logoutButton;
 
-    public void navigateToSignUpLoginPage () {lockButton.click();
+    public void navigateToSignUpLoginPage () {
+
+        BrowserUtils.acceptConsent(driver);
+
+        lockButton.click();
+
         System.out.println("The lock button was clicked");
     }
 
