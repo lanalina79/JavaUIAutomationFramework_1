@@ -12,6 +12,18 @@ public class AccountCreatedPage extends Page {
         super(driver);
     }
 
+
+    @FindBy(css = "h2[class='title text-center'] b")
+    private WebElement accountCreatedTitle;
+
+    public boolean isAccountCreatedTitleDisplayed(){
+        boolean accountCreatedTitleDisplayed=accountCreatedTitle.isDisplayed();
+        if(!accountCreatedTitleDisplayed){
+            System.out.println("The account created title is displayed");
+        }
+        return accountCreatedTitleDisplayed;
+    }
+
     public void clickContinueButton(){
         BrowserUtils.safeClick(driver, By.xpath("//a[normalize-space()='Continue']") );
         System.out.println("Account is created, user is on Home page");
